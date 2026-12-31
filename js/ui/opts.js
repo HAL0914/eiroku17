@@ -18,10 +18,10 @@ var Opt = {};
   Opt.once = function (k) { if (o.seen[k]) return false; o.seen[k] = 1; keep(); return true; }; // この端末で1度だけ出す案内
   // 捕らえた将を聞く基準。設定の画面と、「人材」の「捕虜」に出す
   Opt.capUI = function () { return '<section class="capo"><h3>捕らえた将の扱いを聞く</h3><div class="row fsz">' + CAP.map(function (c, i) { return UI.btn(c[0], 'capo', { k: i + 1 }, { c: i + 1 === o.cap ? 'on' : '' }); }).join('') + '</div><p class="none">' + CAP[o.cap - 1][1] + (o.cap > 1 ? '聞かない者は、身代金を取って返すか、解き放ちます。' : '') + '</p></section>'; };
-  UI.A.capo = function (d) { o.cap = SG.askLv = +d.k; keep(); document.querySelectorAll('.capo').forEach(function (e) { e.outerHTML = Opt.capUI(); }); };
+  UI.A.capo = function (d) { o.cap = SG.askLv = +d.k; keep(); document.querySelectorAll('.capo').forEach(function (e) { e.outerHTML = Opt.capUI(); }); G.refit(); };
   UI.A.fsz = function (d) {
     o.fs = +d.k; keep(); size(); document.querySelectorAll('.fsz [data-a=fsz]').forEach(function (b) { b.classList.toggle('on', +b.dataset.k === o.fs); });
-    if (S && !UI.$('title').className) UI.drawMap(); if (UI.battleFit) UI.battleFit();
+    if (S && !UI.$('title').className) UI.drawMap(); if (UI.battleFit) UI.battleFit(); G.refit();
   };
   Opt.sync = function () { var s = Snd.get(); document.querySelectorAll('.sw').forEach(function (b) { var on = !!s[b.dataset.k]; b.setAttribute('aria-checked', on); b.querySelector('b').textContent = on ? '入' : '切'; }); };
   document.addEventListener('input', function (e) { if (e.target.id === 'volr') { UI.$('volo').textContent = e.target.value; Snd.vol(+e.target.value); } });

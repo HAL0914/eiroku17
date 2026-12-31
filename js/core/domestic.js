@@ -28,6 +28,8 @@ SG.gov = function (f, i, k, o) {
   SG.gainXp(i, 60 + (now - old) * 10); S.flag.gov = (S.flag.gov || 0) + (SG.mine(f) ? 1 : 0);
   return { ok: true, i: i, k: k, old: old, now: now, full: SG.govFull(f, k) };
 };
+// 修行に出せる者。軍団にいる者も入る(軍団はその期も動ける)
+SG.trainees = function (f) { return SG.men(f).filter(function (i) { return SG.P[i].ty === '武' && !S.o[i].duty && !SG.hurt(i); }); };
 SG.train = function (f, i, o) {
   o = o || {};
   if (!SG.canAct(f, 0, o.free) || S.o[i].duty) return { ok: false, msg: 'いまは修行に出せません。' };
@@ -51,7 +53,23 @@ SG.hireChance = function (f, t, by) { var q = SG.P[t], L = SG.leader(f); return 
 SG.hirePrice = function (t) { return SG.P[t].ty === '客' ? 80 : Math.round(60 + Math.max(0, SG.total5(t) - 220) * .9); };
 SG.hire = function (f, t) { var o = S.o[t]; o.st = 1; o.f = f; o.duty = false; if (SG.mine(f)) S.stats.hire++; };
 SG.tryHire = function (f, t, by) { var c = SG.hirePrice(t); if (S.f[f].gold < c) return { ok: false, msg: '支度金が足りません(' + c + '貫)。' }; S.f[f].gold -= c; var win = SG.chance(SG.hireChance(f, t, by)); if (win) SG.hire(f, t); else { S.f[f].gold += Math.round(c * .8); (S.o[t].no = S.o[t].no || {})[f] = S.t + 3; } return { ok: true, win: win }; };
-SG.dismiss = function (i) { var o = S.o[i]; o.st = 2; o.loc = SG.own(o.f)[0]; (o.no = o.no || {})[o.f] = S.t + 12; o.f = -1; };
+// ---- 解雇 ----
+SG.pay = function (i) { return .5 + S.o[i].r * .45; }; // 1期の禄
+SG.canFire = function (f, i) { return S.o[i].st === 1 && S.o[i].f === f && i !== SG.leader(f); };
+// 解雇した者は浪人になり、よその国へ去る。もとの家には、もう仕えない。軍団にいれば抜け、率いる兵は里へ帰る
+SG.fire = function (f, l) {
+  l = l.filter(function (i) { return SG.canFire(f, i); }); if (!l.length) return { ok: false, msg: 'この者は解雇できません。' };
+  var pay = SG.sum(l.map(SG.pay)), nm = l.map(SG.name);
+  l.forEach(function (i) { var a = SG.inArmy(i), o = S.o[i]; if (a && a.u.length === 1 && a.u[0].o === i) SG.unorder(a); SG.leaveArmy(i); o.st = 2; o.f = -1; o.duty = false; o.inj = 0; o.loc = SG.ri(0, 16); (o.no = o.no || {})[f] = 99999; });
+  if (S.props) S.props = S.props.filter(function (x) { return l.indexOf(x.i) < 0; });
+  if (SG.mine(f)) SG.log(nm.length > 3 ? nm.slice(0, 3).join('・') + 'ら' + nm.length + '人を解雇した。' : nm.join('・') + 'を解雇した。', 'life'); return { ok: true, n: l.length, pay: pay };
+};
+// 要らなそうな者。軍団に入れる人数ぶんの強い者(これから伸びる分も見る)、政治と人徳の上位、固有の技を持つ者、客、軍団にいる者は残す
+SG.spare = function (f) {
+  var men = SG.men(f), keep = {}; function top(k, n) { men.slice().sort(function (a, b) { return k(b) - k(a); }).slice(0, n).forEach(function (i) { keep[i] = 1; }); }
+  top(function (i) { if (SG.P[i].ty !== '武') return -1; var v = [0, 1, 2].map(function (k) { return SG.stat(i, k) + SG.capS(i, k); }).sort(function (a, b) { return b - a; }); return v[0] * 2 + v[1]; }, SG.maxArmies(f) * 4 + 4); top(function (i) { return SG.stat(i, 3); }, 10); top(function (i) { return SG.stat(i, 4); }, 4);
+  return men.filter(function (i) { return !keep[i] && SG.canFire(f, i) && SG.P[i].ty === '武' && !SG.inArmy(i) && !SG.skills(i).some(function (n) { return SG.SK[n].u; }); });
+};
 
 // ---- 外交 ----
 // 大きくなった家への警戒(0〜1)。強くなるほど同盟が結びにくく、包囲網が生まれやすい

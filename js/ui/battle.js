@@ -85,7 +85,7 @@ var UI = typeof UI !== 'undefined' ? UI : {};
     if (X.set) { e.innerHTML = '<div class="c4 c2">' + big('おすすめの並び', 'brow') + big('この布陣で戦う', 'bset', {}, { c: 'end' }) + '</div>'; return; }
     u = B.u[X.sel]; c = X.ask || {}; e.innerHTML = '<div class="c4">' + big('攻める', 'bc', { k: 'atk' }, { c: c.k === 'atk' ? 'on' : 'go', off: !reach(u, { k: 'atk' }) }) + big('技', 'bsk', {}, { c: c.k === 'sk' ? 'on' : '', off: !!u.z.seal }) + big('守る', 'bc', { k: 'def' }, {}) + big('AI', 'bsug') + '</div>';
   }
-  function sheet(t, body, end) { shut(); var e = document.createElement('div'); e.id = 'bsheet'; e.innerHTML = (end ? '' : '<button type="button" class="sh" data-a="bshut" aria-label="閉じる"></button>') + '<section role="dialog" aria-label="' + t + '">' + (end ? '' : '<header><b>' + t + '</b>' + UI.btn('閉じる', 'bshut', {}, { c: 'sm' }) + '</header>') + '<div>' + body + '</div></section>'; el().appendChild(e); }
+  function sheet(t, body, end) { shut(); var e = document.createElement('div'); e.id = 'bsheet'; e.innerHTML = (end ? '' : '<button type="button" class="sh" data-a="bshut" aria-label="閉じる"></button>') + '<section role="dialog" aria-label="' + t + '">' + (end ? '' : '<header><b>' + t + '</b>' + UI.btn('閉じる', 'bshut', {}, { c: 'sm' }) + '</header>') + '<div>' + body + '</div></section>'; el().appendChild(e); UI.foldNew(); UI.fold(e.querySelector('section'), el().clientHeight - 34, 'sheet'); }
   function shut() { var e = UI.$('bsheet'); if (e) e.remove(); }
   UI.A.bshut = shut;
   UI.A.bsk = function () {

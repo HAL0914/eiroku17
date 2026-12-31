@@ -1,7 +1,7 @@
 // 土台。乱数、人物の一覧、ゲームの状態、よく使う問い合わせ。画面(DOM)には触れない。
 var SG = typeof SG !== 'undefined' ? SG : {};
 SG.VER = 4; // セーブデータの形の番号
-SG.EDITION = '2.2'; // 題名の画面に出す版。リンクを更新するたびに上げる(直しや追加は1.1、作りが大きく変わるときは2.0)
+SG.EDITION = '2.6'; // 題名の画面に出す版。リンクを更新するたびに上げる(直しや追加は1.1、作りが大きく変わるときは2.0)
 SG.TERMS = ['早春', '晩春', '盛夏', '初秋', '晩秋', '厳冬']; // 1年を6期に分ける
 SG.START = 1560; SG.ENDT = 6 * 22 + 5; // 1582年の終わり。期限ではなく、評価の早さの目安
 SG.clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
@@ -143,7 +143,7 @@ SG.eat = function (us) { return SG.sum(us.map(function (u) { return u.n * (u.t =
 SG.LANDX = 200; // 5か国をこえた分の、領地の費えの上のせ。大きな家ほど銭が余りすぎないように。小さいうちは変わらない
 SG.upkeep = function (f) {
   var tr = SG.sum(SG.armies(f).map(function (a) { return SG.eat(a.u); }));
-  var n = SG.size(f); return { army: Math.round(tr / 40), land: Math.round(70 * Math.pow(Math.max(0, n - 1), 1.72) + SG.LANDX * Math.pow(Math.max(0, n - 5), 1.2)), staff: Math.round(SG.sum(SG.men(f).map(function (i) { return .5 + S.o[i].r * .45; }))) };
+  var n = SG.size(f); return { army: Math.round(tr / 40), land: Math.round(70 * Math.pow(Math.max(0, n - 1), 1.72) + SG.LANDX * Math.pow(Math.max(0, n - 5), 1.2)), staff: Math.round(SG.sum(SG.men(f).map(SG.pay))) };
 };
 SG.nextIncome = function (f) { // この期の終わりに入る銭
   var inc = SG.income(f), up = SG.upkeep(f), q = SG.term();
