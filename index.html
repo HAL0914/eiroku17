@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>永禄十七国記</title>
+<meta name="claude:search" content="戦国時代の17か国を舞台にした戦略ゲーム。大名家を選び、軍団を組み、政務・外交・野戦・城攻めで天下をめざす。スマホとPCの両方で遊べる。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="永禄十七国記">
+<meta name="theme-color" content="#2a1c18">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/battle.css">
+</head>
+<body>
+<div id="game">
+  <header id="top"></header>
+  <button type="button" id="purse" data-a="money" aria-label="銭のみつもりを見る"></button>
+  <main id="mapw"><svg id="map" role="group" aria-label="17か国の地図"></svg><div id="goal"></div><div id="ap"></div><div id="zm"><button type="button" id="zi" aria-label="地図を大きく">＋</button><button type="button" id="zo" aria-label="地図を小さく">－</button></div></main>
+  <aside id="panel"></aside>
+  <nav id="dock"></nav>
+</div>
+<div id="battle"></div>
+<div id="title"></div>
+<div id="modal" role="dialog" aria-modal="true"></div>
+<div id="toast" role="status"></div>
+<div id="turn"><i aria-hidden="true"></i><p>スマホを縦に持ちかえてください</p></div>
+<script src="js/data/files.js"></script>
+<script src="js/data/provinces.js"></script>
+<script src="js/data/clans.js"></script>
+<script src="js/data/people.js"></script>
+<script src="js/data/people-add.js"></script>
+<script src="js/data/skills.js"></script>
+<script src="js/data/characters.js"></script>
+<script src="js/data/characters-add.js"></script>
+<script src="js/data/portraits.js"></script>
+<script src="js/data/opening.js"></script>
+<script src="js/data/eventart.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/core/heir.js"></script>
+<script src="js/core/domestic.js"></script>
+<script src="js/core/army.js"></script>
+<script src="js/core/field.js"></script>
+<script src="js/core/war.js"></script>
+<script src="js/core/fate.js"></script>
+<script src="js/core/siege.js"></script>
+<script src="js/core/ai.js"></script>
+<script src="js/core/story.js"></script>
+<script src="js/core/turn.js"></script>
+<script src="js/core/pack.js"></script>
+<script src="js/ui/fit.js"></script>
+<script src="js/ui/lines.js"></script>
+<script src="js/ui/face.js"></script>
+<script src="js/ui/map.js"></script>
+<script src="js/ui/ui.js"></script>
+<script src="js/ui/purse.js"></script>
+<script src="js/data/troopart.js"></script>
+<script src="js/ui/troops.js"></script>
+<script src="js/ui/castle.js"></script>
+<script src="js/ui/stage.js"></script>
+<script src="js/ui/battle.js"></script>
+<script src="js/ui/tutor.js"></script>
+<script src="js/ui/sound.js"></script>
+<script src="js/ui/opts.js"></script>
+<script src="js/ui/save.js"></script>
+<script src="js/ui/main.js"></script>
+<script>G.boot();</script>
+</body>
+</html>
